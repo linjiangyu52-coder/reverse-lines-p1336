@@ -72,14 +72,16 @@ function main(): void {
     process.stdout.write(reverseLines(readFileSync(arg)));
     return;
   }
-  const inputs = readdirSync("/input").filter((name) => name.endsWith(".in"));
+  const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
+  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+  const inputs = readdirSync(inputDir).filter((name) => name.endsWith(".in"));
   if (inputs.length !== 1) {
-    throw new Error(`expected exactly one /input/*.in file, found ${inputs.length}`);
+    throw new Error(`expected exactly one *.in file in ${inputDir}, found ${inputs.length}`);
   }
   const id = inputs[0].slice(0, -3);
-  const data = readFileSync(`/input/${inputs[0]}`);
-  mkdirSync("/output", { recursive: true });
-  writeFileSync(`/output/${id}.out`, reverseLines(data));
+  const data = readFileSync(`${inputDir}/${inputs[0]}`);
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(`${outputDir}/${id}.out`, reverseLines(data));
 }
 
 main();
